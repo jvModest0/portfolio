@@ -24,6 +24,7 @@ O site fica em `https://jvmodest0.github.io/<nome-do-repositorio>/`.
 
 - E-mail: modestojoaovictor21@gmail.com
 - GitHub: [@jvModest0](https://github.com/jvModest0)
+- LinkedIn: [João Victor Souza Modesto](https://www.linkedin.com/in/jo%C3%A3o-victor-souza-modesto-b60234443/)
 
 ## Privacidade e segurança
 
