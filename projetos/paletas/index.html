@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerador de Paletas — João Victor</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#0E1116;color:#E8EAED;font-family:Inter,sans-serif;display:flex;flex-direction:column}
+  header{padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .voltar{color:#C6F36B;text-decoration:none}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:30px;margin:0}
+  .dica{color:#8E96A3;font-size:14px;margin:4px 0 0}
+  #gerar{font:inherit;font-weight:600;background:#C6F36B;color:#0E1116;border:0;border-radius:999px;padding:14px 26px;cursor:pointer;min-height:48px}
+  .paleta{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));min-height:420px}
+  .cor{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:10px;padding:28px 12px;transition:background .3s}
+  .cor button{font:inherit;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:rgba(255,255,255,.85);color:#111;font-weight:600;min-height:44px}
+  .cor .hex{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#E8EAED;color:#0E1116;padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <a class="voltar" href="../../index.html">← Voltar ao portfólio</a>
+    <h1>Gerador de Paletas</h1>
+    <p class="dica">Aperte a barra de espaço ou o botão para gerar. Trave as cores que você gostar.</p>
+  </div>
+  <button id="gerar">Gerar paleta</button>
+</header>
+<main class="paleta" id="paleta" aria-live="polite"></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+  const N = 5;
+  let cores = Array.from({ length: N }, () => ({ hex: '#000000', travada: false }));
+
+  function hslHex(h, s, l) {
+    s /= 100; l /= 100;
+    const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+    const f = n => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))))).toString(16).padStart(2, '0');
+    return ('#' + f(0) + f(8) + f(4)).toUpperCase();
+  }
+  function luz(hex) {
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  }
+  function gerar() {
+    const base = Math.random() * 360;
+    const passo = 20 + Math.random() * 40;
+    cores = cores.map((c, i) => c.travada ? c : {
+      hex: hslHex((base + i * passo) % 360, 45 + Math.random() * 40, 30 + i * 12 + Math.random() * 6),
+      travada: false
+    });
+    render();
+  }
+  function aviso(t) {
+    const el = document.getElementById('toast');
+    el.textContent = t; el.classList.add('on');
+    clearTimeout(aviso.t); aviso.t = setTimeout(() => el.classList.remove('on'), 1400);
+  }
+  function render() {
+    const p = document.getElementById('paleta');
+    p.innerHTML = '';
+    cores.forEach(c => {
+      const d = document.createElement('div');
+      d.className = 'cor';
+      d.style.background = c.hex;
+      d.style.color = luz(c.hex) > 0.55 ? '#111' : '#fff';
+      d.innerHTML = `<span class="hex">${c.hex}</span><button class="copiar">Copiar</button><button class="travar">${c.travada ? '🔒 Travada' : 'Travar'}</button>`;
+      d.querySelector('.copiar').onclick = () => {
+        (navigator.clipboard ? navigator.clipboard.writeText(c.hex) : Promise.reject())
+          .then(() => aviso(c.hex + ' copiado!'), () => aviso('Não foi possível copiar'));
+      };
+      d.querySelector('.travar').onclick = () => { c.travada = !c.travada; render(); };
+      p.appendChild(d);
+    });
+  }
+  document.getElementById('gerar').onclick = gerar;
+  document.addEventListener('keydown', e => {
+    if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); gerar(); }
+  });
+  gerar();
+</script>
+</body>
+</html>

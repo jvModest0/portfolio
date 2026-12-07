@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timer Pomodoro — João Victor</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#0E1116;color:#E8EAED;font-family:Inter,sans-serif;display:flex;justify-content:center;align-items:center;padding:40px 20px}
+  .app{text-align:center;width:100%;max-width:440px}
+  .voltar{display:inline-block;margin-bottom:24px;color:#C6F36B;text-decoration:none}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:36px;margin:0 0 24px}
+  .modos{display:inline-flex;gap:6px;background:#161B22;border:1px solid #262D37;border-radius:999px;padding:6px}
+  .modos button{border:0;background:transparent;color:#B4BAC4;padding:10px 16px;border-radius:999px;font:inherit;cursor:pointer;min-height:44px}
+  .modos button[aria-pressed=true]{background:#C6F36B;color:#0E1116;font-weight:600}
+  .ring{position:relative;width:280px;height:280px;margin:36px auto}
+  svg{transform:rotate(-90deg)}
+  .tempo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:64px;font-weight:700}
+  .ctrl{display:flex;gap:12px;justify-content:center}
+  .ctrl button{font:inherit;font-weight:600;padding:14px 28px;border-radius:999px;cursor:pointer;min-height:48px}
+  #play{background:#C6F36B;color:#0E1116;border:0;min-width:140px}
+  #reset{background:transparent;color:#E8EAED;border:1px solid #3A424E}
+  .ciclos{margin-top:28px;color:#8E96A3}
+</style>
+</head>
+<body>
+<main class="app">
+  <a class="voltar" href="../../index.html">← Voltar ao portfólio</a>
+  <h1>Timer Pomodoro</h1>
+  <div class="modos" role="group" aria-label="Modo">
+    <button data-min="25" aria-pressed="true">Foco</button>
+    <button data-min="5" aria-pressed="false">Pausa curta</button>
+    <button data-min="15" aria-pressed="false">Pausa longa</button>
+  </div>
+  <div class="ring">
+    <svg width="280" height="280" aria-hidden="true">
+      <circle cx="140" cy="140" r="128" stroke="#262D37" stroke-width="10" fill="none"/>
+      <circle id="prog" cx="140" cy="140" r="128" stroke="#C6F36B" stroke-width="10" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="tempo" id="tempo" role="timer" aria-live="off">25:00</div>
+  </div>
+  <div class="ctrl">
+    <button id="play">Iniciar</button>
+    <button id="reset">Reiniciar</button>
+  </div>
+  <p class="ciclos" id="ciclos">Ciclos de foco concluídos: 0</p>
+</main>
+<script>
+  const C = 2 * Math.PI * 128;
+  const prog = document.getElementById('prog');
+  prog.style.strokeDasharray = C;
+  let total = 25 * 60, resto = total, timer = null, ciclos = 0, modo = 25, audio = null;
+
+  const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  function pintar() {
+    document.getElementById('tempo').textContent = fmt(resto);
+    prog.style.strokeDashoffset = C * (1 - resto / total);
+    document.title = (timer ? fmt(resto) + ' · ' : '') + 'Timer Pomodoro — João Victor';
+  }
+  function parar() { clearInterval(timer); timer = null; document.getElementById('play').textContent = 'Iniciar'; }
+  function definir(min) { parar(); modo = min; total = resto = min * 60; pintar(); }
+
+  document.getElementById('play').onclick = () => {
+    if (timer) return parar();
+    try { audio = audio || new AudioContext(); audio.resume(); } catch (e) {}
+    if (resto <= 0) resto = total;
+    document.getElementById('play').textContent = 'Pausar';
+    timer = setInterval(() => {
+      resto--;
+      if (resto <= 0) {
+        parar();
+        if (modo === 25) { ciclos++; document.getElementById('ciclos').textContent = 'Ciclos de foco concluídos: ' + ciclos; }
+        try { const o = audio.createOscillator(); o.connect(audio.destination); o.start(); o.stop(audio.currentTime + 0.4); } catch (e) {}
+        resto = 0;
+      }
+      pintar();
+    }, 1000);
+    pintar();
+  };
+  document.getElementById('reset').onclick = () => definir(modo);
+  document.querySelectorAll('.modos button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.modos button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    definir(+b.dataset.min);
+  });
+  pintar();
+</script>
+</body>
+</html>

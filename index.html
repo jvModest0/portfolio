@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>João Victor Souza Modesto — Portfólio</title>
+<meta name="description" content="Portfólio de João Victor Souza Modesto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1116; --card:#161B22; --line:#262D37;
+    --text:#E8EAED; --muted:#B4BAC4; --accent:#C6F36B;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;letter-spacing:-0.02em}
+  a{color:var(--accent)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+  header{position:sticky;top:0;background:rgba(14,17,22,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  header .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
+  .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:var(--text);text-decoration:none}
+  .logo span{color:var(--accent)}
+  nav{display:flex;flex-wrap:wrap;gap:24px}
+  nav a{color:var(--muted);text-decoration:none;font-size:15px}
+  nav a:hover{color:var(--text)}
+  .hero{padding:110px 0 90px}
+  .tag{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:14px;margin-bottom:24px}
+  .hero h1{font-size:clamp(44px,7vw,84px);line-height:1.02}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{font-size:20px;color:var(--muted);max-width:620px;margin:28px 0 0}
+  .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+  .btn{overflow-wrap:anywhere;display:inline-block;padding:15px 26px;border-radius:999px;text-decoration:none;font-weight:600}
+  .btn.primary{background:var(--accent);color:var(--bg)}
+  .btn.ghost{border:1px solid #3A424E;color:var(--text)}
+  section{padding:90px 0;border-top:1px solid var(--line)}
+  section h2{font-size:clamp(32px,4vw,48px);margin-bottom:40px}
+  .about{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px}
+  .about p{color:var(--muted);font-size:18px;margin:0}
+  .skills{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+  .skills span{padding:8px 14px;background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .card .num{font-family:'Space Grotesk',sans-serif;color:var(--accent);font-weight:700}
+  .card h3{font-size:22px}
+  .card p{color:var(--muted);margin:0}
+  .card a{margin-top:auto;font-weight:600;text-decoration:none}
+  .contact{text-align:center}
+  .contact h2{margin-bottom:16px}
+  .contact p{color:var(--muted);font-size:18px;margin:0 auto 32px;max-width:520px}
+  .links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:#8E96A3;font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#topo">João Victor<span>.</span></a>
+    <nav aria-label="Principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+  <div class="wrap hero">
+    <span class="tag">Desenvolvedor Front-end</span>
+    <h1>Olá, eu sou<br><em>João Victor Souza Modesto.</em></h1>
+    <p>Crio interfaces web rápidas, responsivas e fáceis de usar — do layout ao código.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projetos">Ver projetos</a>
+      <a class="btn ghost" href="#contato">Fale comigo</a>
+    </div>
+  </div>
+
+  <section id="sobre">
+    <div class="wrap">
+      <h2>Sobre mim</h2>
+      <div class="about">
+        <p>Sou desenvolvedor front-end e gosto de transformar ideias em páginas que funcionam bem em qualquer tela. Cuido do visual, da usabilidade e de um código limpo e organizado.</p>
+        <div class="skills" aria-label="Habilidades">
+          <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Design responsivo</span><span>Acessibilidade web</span><span>Git e GitHub</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <div class="wrap">
+      <h2>Projetos</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>Lista de Tarefas</h3>
+          <p>App de tarefas com filtros e salvamento no navegador (localStorage). JavaScript puro.</p>
+          <a href="projetos/tarefas/">Ver projeto →</a>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>Timer Pomodoro</h3>
+          <p>Timer de foco com modos de pausa, anel de progresso em SVG e contador de ciclos.</p>
+          <a href="projetos/pomodoro/">Ver projeto →</a>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>Gerador de Paletas</h3>
+          <p>Gera paletas harmônicas em HSL, permite travar cores e copiar o código hex com um clique.</p>
+          <a href="projetos/paletas/">Ver projeto →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="contact">
+    <div class="wrap">
+      <h2>Vamos conversar?</h2>
+      <p>Aberto a novos projetos e oportunidades.</p>
+      <div class="links">
+        <a class="btn primary" href="mailto:modestojoaovictor21@gmail.com">modestojoaovictor21@gmail.com</a>
+        <a class="btn ghost" href="https://github.com/jvModest0" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="ano">2026</span> João Victor Souza Modesto</footer>
+<script>document.getElementById('ano').textContent = new Date().getFullYear();</script>
+</body>
+</html>
