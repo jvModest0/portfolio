@@ -9,6 +9,7 @@ Desenvolvedor Front-end. Site feito em HTML, CSS e JavaScript puro, sem dependê
 | [Lista de Tarefas](projetos/tarefas/) | Tarefas com filtros e salvamento no navegador (localStorage) |
 | [Timer Pomodoro](projetos/pomodoro/) | Timer de foco com anel de progresso em SVG e contador de ciclos |
 | [Gerador de Paletas](projetos/paletas/) | Paletas harmônicas em HSL, com travar e copiar cores |
+| [Quiz de Front-end](projetos/quiz/) | 10 perguntas de HTML, CSS e JS com placar e explicações |
 
 ## Como rodar
 

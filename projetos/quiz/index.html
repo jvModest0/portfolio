@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz de Front-end — João Victor</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../assets/consentimento.css">
+<script src="../../assets/consentimento.js" data-base="../../" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main class="app">
+  <a class="voltar" href="../../index.html">← Voltar ao portfólio</a>
+  <h1>Quiz de Front-end</h1>
+  <p class="sub">10 perguntas sobre HTML, CSS e JavaScript. Quanto você acerta?</p>
+
+  <section id="tela-quiz" aria-live="polite">
+    <div class="topo">
+      <span id="progresso">Pergunta 1 de 10</span>
+      <span id="placar">Acertos: 0</span>
+    </div>
+    <div class="barra" aria-hidden="true"><div class="barra-cheia" id="barra"></div></div>
+    <h2 id="pergunta"></h2>
+    <div class="opcoes" id="opcoes"></div>
+    <p class="explicacao" id="explicacao" hidden></p>
+    <button class="primario" id="proxima" type="button" hidden>Próxima pergunta</button>
+  </section>
+
+  <section id="tela-fim" hidden>
+    <p class="nota" id="nota"></p>
+    <h2 id="mensagem"></h2>
+    <button class="primario" id="reiniciar" type="button">Jogar de novo</button>
+  </section>
+
+  <p class="rodape-priv"><a href="../../privacidade.html">Privacidade</a> · <a href="#" data-abrir-privacidade>Preferências de privacidade</a></p>
+</main>
+</body>
+</html>
