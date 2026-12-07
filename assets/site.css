@@ -54,3 +54,8 @@ footer a{color:#B4BAC4}
 .legal th,.legal td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 .legal th{color:var(--text);background:var(--card)}
 .legal code{background:var(--card);padding:2px 6px;border-radius:6px;font-size:13px}
+.pular{position:absolute;left:16px;top:-60px;z-index:20;background:var(--accent);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;text-decoration:none}
+.pular:focus{top:12px}
+.erro{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;padding-top:60px;padding-bottom:60px}
+.erro .codigo{font-family:'Space Grotesk',system-ui,sans-serif;font-size:clamp(90px,18vw,180px);font-weight:700;color:var(--accent);line-height:1;margin:0}
+.erro p{color:var(--muted);font-size:19px;margin:0;max-width:520px}
