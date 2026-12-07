@@ -4,42 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lista de Tarefas — João Victor</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
-<style>
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;background:#0E1116;color:#E8EAED;font-family:Inter,sans-serif;display:flex;justify-content:center;padding:60px 20px}
-  .app{width:100%;max-width:520px}
-  h1{font-family:'Space Grotesk',sans-serif;font-size:40px;margin:0 0 6px}
-  .sub{color:#B4BAC4;margin:0 0 28px}
-  form{display:flex;gap:10px}
-  input[type=text]{flex:1;padding:14px 16px;border-radius:12px;border:1px solid #262D37;background:#161B22;color:#E8EAED;font-size:16px}
-  input[type=text]:focus{outline:2px solid #C6F36B;outline-offset:1px}
-  button{cursor:pointer;font:inherit}
-  .add{padding:0 20px;border:0;border-radius:12px;background:#C6F36B;color:#0E1116;font-weight:600;min-height:48px}
-  .filters{display:flex;gap:8px;margin:22px 0 14px;flex-wrap:wrap}
-  .filters button{padding:8px 14px;border-radius:999px;border:1px solid #262D37;background:transparent;color:#B4BAC4;min-height:40px}
-  .filters button[aria-pressed=true]{border-color:#C6F36B;color:#E8EAED}
-  ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-  li{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#161B22;border:1px solid #262D37;border-radius:12px}
-  li input{width:20px;height:20px;accent-color:#C6F36B}
-  li label{flex:1;cursor:pointer}
-  li.done label{text-decoration:line-through;color:#8E96A3}
-  .del{background:none;border:0;color:#8E96A3;width:36px;height:36px;border-radius:8px}
-  .del:hover{color:#FF8A80;background:#1E252F}
-  .footer{display:flex;justify-content:space-between;margin-top:16px;color:#8E96A3;font-size:14px}
-  .footer button{background:none;border:0;color:#8E96A3;text-decoration:underline}
-  .empty{color:#8E96A3;text-align:center;padding:30px 0}
-  .voltar{display:inline-block;margin-bottom:28px;color:#C6F36B;text-decoration:none}
-</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../assets/consentimento.css">
+<script src="../../assets/consentimento.js" data-base="../../" defer></script>
+<script src="app.js" defer></script>
 </head>
 <body>
 <main class="app">
   <a class="voltar" href="../../index.html">← Voltar ao portfólio</a>
   <h1>Lista de Tarefas</h1>
-  <p class="sub">Suas tarefas ficam salvas no navegador.</p>
+  <p class="sub">Suas tarefas ficam só no seu navegador, se você permitir.</p>
+  <p class="aviso" id="aviso" hidden>Suas tarefas não estão sendo salvas e somem ao fechar a página. <a href="#" data-abrir-privacidade>Permitir salvamento</a></p>
   <form id="form">
-    <label for="nova" class="sr" hidden>Nova tarefa</label>
-    <input id="nova" type="text" placeholder="O que você precisa fazer?" autocomplete="off" aria-label="Nova tarefa" required>
+    <input id="nova" type="text" placeholder="O que você precisa fazer?" autocomplete="off" aria-label="Nova tarefa" maxlength="200" required>
     <button class="add" type="submit">Adicionar</button>
   </form>
   <div class="filters" role="group" aria-label="Filtrar">
@@ -49,50 +28,7 @@
   </div>
   <ul id="lista"></ul>
   <div class="footer"><span id="cont"></span><button id="limpar" type="button">Limpar feitas</button></div>
+<p class="rodape-priv"><a href="../../privacidade.html">Privacidade</a> · <a href="#" data-abrir-privacidade>Preferências de privacidade</a></p>
 </main>
-<script>
-  const KEY = 'tarefas-jv';
-  let tarefas = [];
-  try { tarefas = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
-  let filtro = 'todas';
-
-  const salvar = () => { try { localStorage.setItem(KEY, JSON.stringify(tarefas)); } catch (e) {} };
-
-  function render() {
-    const lista = document.getElementById('lista');
-    lista.innerHTML = '';
-    const vis = tarefas.filter(t => filtro === 'todas' || (filtro === 'feitas' ? t.feita : !t.feita));
-    if (!vis.length) lista.innerHTML = '<li class="empty" style="border:0;background:none;justify-content:center">Nada por aqui.</li>';
-    vis.forEach(t => {
-      const li = document.createElement('li');
-      if (t.feita) li.classList.add('done');
-      const id = 't' + t.id;
-      li.innerHTML = `<input type="checkbox" id="${id}" ${t.feita ? 'checked' : ''}><label for="${id}"></label><button class="del" aria-label="Apagar tarefa">✕</button>`;
-      li.querySelector('label').textContent = t.texto;
-      li.querySelector('input').onchange = () => { t.feita = !t.feita; salvar(); render(); };
-      li.querySelector('.del').onclick = () => { tarefas = tarefas.filter(x => x.id !== t.id); salvar(); render(); };
-      lista.appendChild(li);
-    });
-    const abertas = tarefas.filter(t => !t.feita).length;
-    document.getElementById('cont').textContent = `${abertas} ${abertas === 1 ? 'tarefa aberta' : 'tarefas abertas'}`;
-  }
-
-  document.getElementById('form').onsubmit = e => {
-    e.preventDefault();
-    const inp = document.getElementById('nova');
-    const texto = inp.value.trim();
-    if (!texto) return;
-    tarefas.push({ id: Date.now(), texto, feita: false });
-    inp.value = '';
-    salvar(); render();
-  };
-  document.querySelectorAll('.filters button').forEach(b => b.onclick = () => {
-    filtro = b.dataset.f;
-    document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    render();
-  });
-  document.getElementById('limpar').onclick = () => { tarefas = tarefas.filter(t => !t.feita); salvar(); render(); };
-  render();
-</script>
 </body>
 </html>

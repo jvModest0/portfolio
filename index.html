@@ -5,55 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>João Victor Souza Modesto — Portfólio</title>
 <meta name="description" content="Portfólio de João Victor Souza Modesto.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0E1116; --card:#161B22; --line:#262D37;
-    --text:#E8EAED; --muted:#B4BAC4; --accent:#C6F36B;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
-  h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;letter-spacing:-0.02em}
-  a{color:var(--accent)}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
-  header{position:sticky;top:0;background:rgba(14,17,22,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-  header .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
-  .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:var(--text);text-decoration:none}
-  .logo span{color:var(--accent)}
-  nav{display:flex;flex-wrap:wrap;gap:24px}
-  nav a{color:var(--muted);text-decoration:none;font-size:15px}
-  nav a:hover{color:var(--text)}
-  .hero{padding:110px 0 90px}
-  .tag{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:14px;margin-bottom:24px}
-  .hero h1{font-size:clamp(44px,7vw,84px);line-height:1.02}
-  .hero h1 em{font-style:normal;color:var(--accent)}
-  .hero p{font-size:20px;color:var(--muted);max-width:620px;margin:28px 0 0}
-  .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
-  .btn{overflow-wrap:anywhere;display:inline-block;padding:15px 26px;border-radius:999px;text-decoration:none;font-weight:600}
-  .btn.primary{background:var(--accent);color:var(--bg)}
-  .btn.ghost{border:1px solid #3A424E;color:var(--text)}
-  section{padding:90px 0;border-top:1px solid var(--line)}
-  section h2{font-size:clamp(32px,4vw,48px);margin-bottom:40px}
-  .about{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px}
-  .about p{color:var(--muted);font-size:18px;margin:0}
-  .skills{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
-  .skills span{padding:8px 14px;background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:14px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s,transform .2s}
-  .card:hover{border-color:var(--accent);transform:translateY(-3px)}
-  .card .num{font-family:'Space Grotesk',sans-serif;color:var(--accent);font-weight:700}
-  .card h3{font-size:22px}
-  .card p{color:var(--muted);margin:0}
-  .card a{margin-top:auto;font-weight:600;text-decoration:none}
-  .contact{text-align:center}
-  .contact h2{margin-bottom:16px}
-  .contact p{color:var(--muted);font-size:18px;margin:0 auto 32px;max-width:520px}
-  .links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-  footer{border-top:1px solid var(--line);padding:28px 0;color:#8E96A3;font-size:14px;text-align:center}
-</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="./assets/consentimento.css">
+<script src="./assets/consentimento.js" data-base="./" defer></script>
+<script src="assets/main.js" defer></script>
 </head>
 <body>
 
@@ -123,13 +80,12 @@
       <p>Aberto a novos projetos e oportunidades.</p>
       <div class="links">
         <a class="btn primary" href="mailto:modestojoaovictor21@gmail.com">modestojoaovictor21@gmail.com</a>
-        <a class="btn ghost" href="https://github.com/jvModest0" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://github.com/jvModest0" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer>© <span id="ano">2026</span> João Victor Souza Modesto</footer>
-<script>document.getElementById('ano').textContent = new Date().getFullYear();</script>
+<footer>© <span id="ano">2026</span> João Victor Souza Modesto · <a href="privacidade.html">Privacidade</a> · <a href="#" data-abrir-privacidade>Preferências de privacidade</a></footer>
 </body>
 </html>

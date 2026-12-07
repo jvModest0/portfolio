@@ -23,3 +23,14 @@ O site fica em `https://jvmodest0.github.io/<nome-do-repositorio>/`.
 
 - E-mail: modestojoaovictor21@gmail.com
 - GitHub: [@jvModest0](https://github.com/jvModest0)
+
+## Privacidade e segurança
+
+- **Consentimento (LGPD):** nada opcional é guardado sem permissão. Categorias: essenciais (só a escolha de privacidade), funcionais (tarefas salvas) e fontes externas (Google Fonts). A pessoa pode mudar a escolha a qualquer momento pelo rodapé. Código em `assets/consentimento.js`.
+- **Content Security Policy:** só scripts e estilos do próprio site (e Google Fonts, se aceito). Nada de scripts inline.
+- **Proteção contra XSS:** texto digitado é exibido com `textContent`; dados salvos são validados ao carregar.
+- **Referrer Policy** e links externos com `noopener noreferrer`.
+- **security.txt** em `.well-known/` para reportar falhas.
+- Página de [privacidade](privacidade.html).
+
+Limitação: o GitHub Pages não permite cabeçalhos HTTP próprios, então proteções que só existem como cabeçalho (como `frame-ancestors`) não podem ser ativadas.
